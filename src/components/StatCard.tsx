@@ -1,0 +1,28 @@
+import type { ReactNode } from "react";
+
+export function StatCard({
+  label,
+  value,
+  sub,
+  icon,
+}: {
+  label: string;
+  value: string;
+  sub?: string;
+  icon?: ReactNode;
+}) {
+  return (
+    <div className="rounded-lg border border-stone-200 bg-white p-5 shadow-sm">
+      <div className="flex items-start justify-between">
+        <div>
+          <p className="text-xs font-medium uppercase tracking-wide text-stone-500">{label}</p>
+          <p className="mt-2 text-2xl font-semibold text-stone-900">{value}</p>
+          {sub ? <p className="mt-1 text-xs text-stone-500">{sub}</p> : null}
+        </div>
+        {icon ? (
+          <div className="rounded-lg bg-stone-100 p-2 text-stone-500">{icon}</div>
+        ) : null}
+      </div>
+    </div>
+  );
+}
