@@ -1,0 +1,88 @@
+// Skema basis data AgentBoard
+// Dokumentasi Prisma: https://pris.ly/d/prisma-schema
+// Catatan: autentikasi memakai sesi JWT (NextAuth) tanpa adapter,
+// sehingga tidak ada tabel NextAuth di skema ini.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ===================== Domain AgentBoard =====================
+
+model Tool {
+  id          String      @id @default(cuid())
+  name        String      @unique
+  category    String
+  description String
+  createdAt   DateTime    @default(now())
+  agentTools  AgentTool[]
+}
+
+model Agent {
+  id          String        @id @default(cuid())
+  name        String
+  role        String
+  description String
+  model       String       @default("gpt-4o-mini")
+  status      String       @default("aktif")
+  createdAt    DateTime      @default(now())
+  agentTools  AgentTool[]
+  steps       MissionStep[]
+  missions    MissionAgent[]
+}
+
+model AgentTool {
+  agentId String
+  toolId  String
+  agent   Agent @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  tool    Tool  @relation(fields: [toolId], references: [id], onDelete: Cascade)
+
+  @@id([agentId, toolId])
+}
+
+model Mission {
+  id          String         @id @default(cuid())
+  title       String
+  objective   String
+  priority    String         @default("sedang")
+  status      String         @default("queued") // queued | running | completed | failed
+  tokenUsage  Int            @default(0)
+  durationMs Int            @default(0)
+  createdAt   DateTime       @default(now())
+  completedAt DateTime?
+  steps       MissionStep[]
+  agents      MissionAgent[]
+}
+
+model MissionAgent {
+  missionId String
+  agentId   String
+  order     Int
+  mission   Mission @relation(fields: [missionId], references: [id], onDelete: Cascade)
+  agent     Agent   @relation(fields: [agentId], references: [id], onDelete: Cascade)
+
+  @@id([missionId, agentId])
+}
+
+model MissionStep {
+  id         String   @id @default(cuid())
+  missionId  String
+  stepOrder  Int
+  agentId    String?
+  agentName  String
+  action     String // rencana | tool | analisis | serah-terima | luaran
+  toolName   String?
+  input      String?
+  output     String?
+  tokens     Int      @default(0)
+  durationMs Int      @default(0)
+  status     String   @default("selesai") // selesai | gagal
+  createdAt  DateTime @default(now())
+  mission    Mission  @relation(fields: [missionId], references: [id], onDelete: Cascade)
+  agent      Agent?   @relation(fields: [agentId], references: [id], onDelete: SetNull)
+}
