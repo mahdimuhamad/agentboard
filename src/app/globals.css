@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Pola latar halaman landing (grid titik halus di atas hero gelap) */
+.dotgrid-night {
+  background-image: radial-gradient(circle, rgba(250, 249, 246, 0.13) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Gaya cetak untuk halaman Laporan */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-plain {
+    box-shadow: none !important;
+    border-color: #e7e5e4 !important;
+  }
+}
