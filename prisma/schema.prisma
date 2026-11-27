@@ -30,7 +30,7 @@ model Agent {
   description String
   model       String       @default("gpt-4o-mini")
   status      String       @default("aktif")
-  createdAt    DateTime      @default(now())
+  createdAt   DateTime      @default(now())
   agentTools  AgentTool[]
   steps       MissionStep[]
   missions    MissionAgent[]
@@ -52,7 +52,7 @@ model Mission {
   priority    String         @default("sedang")
   status      String         @default("queued") // queued | running | completed | failed
   tokenUsage  Int            @default(0)
-  durationMs Int            @default(0)
+  durationMs  Int            @default(0)
   createdAt   DateTime       @default(now())
   completedAt DateTime?
   steps       MissionStep[]
