@@ -63,7 +63,7 @@ export default async function MissionDetailPage({ params }: { params: { id: stri
           </div>
           {mission.status !== "running" && (
             <RunMissionButton
-              missionId={mission.id}
+n              missionId={mission.id}
               status={mission.status}
               size="lg"
               label={mission.status === "queued" ? "Jalankan Misi" : "Jalankan Ulang"}
