@@ -1,0 +1,20 @@
+# Dependensi & hasil build
+node_modules
+.next
+out
+build
+next-env.d.ts
+
+# Environment — JANGAN di-push ke repositori
+.env
+.env.local
+.env*.local
+
+# Log & file sistem
+*.log
+.DS_Store
+
+# Basis data lokal (dibuat otomatis oleh bootstrap saat aplikasi berjalan;
+# data demo di-seed oleh src/lib/bootstrap.ts — tidak perlu dibawa di repo)
+prisma/*.db
+*.db
